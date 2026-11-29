@@ -2,7 +2,7 @@
  "publish_time": "19:00",
  "timezone": "Asia/Tbilisi",
  "metricool_blog_id": "7548346",
- "next_lesson_number": 54,
+ "next_lesson_number": 55,
  "schedule": [
   {
    "date": "2026-10-21",
@@ -321,7 +321,8 @@
    "kind": "lesson",
    "topic": "«Плачу минимальный платёж, а долг не уменьшается»",
    "book_mention": false,
-   "status": "planned"
+   "status": "scheduled",
+   "lesson": 54
   }
  ],
  "backlog": [
