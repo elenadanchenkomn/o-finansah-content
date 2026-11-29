@@ -19,6 +19,8 @@ Slide types and their fields:
   truth      text                                  (red "Неприятная правда" slide)
   checklist  label?, items: [..] (max 5)           (label default "5 МИНУТ ПРЯМО СЕЙЧАС")
   final      heading, save_text?, cta_title?, cta_sub?, book?   (book = one line about the book)
+  compare    label, heading?, left: {title, hint?, items: [..max 5]}, right: {same}, conclusion?   (two columns)
+  term       label?, term, definition, example, example_label?          (term card: word, meaning, example)
   comic      title?, label?, panels: [{caption?, chars, bubbles}]  (1 panel; see tools/comic.py)
 """
 import html, json, sys, pathlib
@@ -132,6 +134,33 @@ def body_final(s):
     if s.get("book"):
         out += f'<p style="margin:0;font-size:36px;line-height:1.35;font-weight:600;color:{GREEN};border-top:2px solid #DCD3C5;padding-top:28px">{e(s["book"])}</p>'
     return center(out, 44)
+
+
+def body_compare(s):
+    """Two columns side by side, e.g. Актив vs Пассив. left/right: {title, items: [..] (max 5), hint?}."""
+    def col(c, bg, fg, sub):
+        items = "".join(f'<div style="font-size:36px;line-height:1.25;font-weight:600;padding:14px 0;border-top:2px solid {sub}">{e(t)}</div>' for t in c["items"][:5])
+        hint = f'<div style="font-size:30px;line-height:1.3;font-weight:500;opacity:0.85;margin-top:6px">{e(c["hint"])}</div>' if c.get("hint") else ""
+        return (f'<div style="flex:1 1 0;min-width:0;background:{bg};color:{fg};border-radius:28px;padding:36px 34px;display:flex;flex-direction:column;gap:10px">'
+                f'<div style="font-size:46px;font-weight:800;line-height:1.1;margin-bottom:8px">{e(c["title"])}</div>{hint}{items}</div>')
+    out = label(s["label"])
+    if s.get("heading"):
+        out += f'<h2 style="margin:0;font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-0.02em">{e(s["heading"])}</h2>'
+    out += f'<div style="display:flex;gap:28px;align-items:stretch">{col(s["left"], GREEN, BG, "rgba(244,239,231,0.25)")}{col(s["right"], CARD, INK, "#ECE5DA")}</div>'
+    if s.get("conclusion"):
+        out += f'<p style="margin:0;font-size:42px;line-height:1.25;font-weight:800;color:{GREEN}">{e(s["conclusion"])}</p>'
+    return center(out, 36)
+
+
+def body_term(s):
+    """A term card: term, plain definition, example. Fields: label?, term, definition, example, example_label?."""
+    out = label(s.get("label", "Словарь"))
+    out += f'<h2 style="margin:0;font-size:{96 if len(s["term"]) <= 14 else 76}px;line-height:1.02;font-weight:800;letter-spacing:-0.02em">{e(s["term"])}</h2>'
+    out += f'<p style="margin:0;font-size:46px;line-height:1.3;font-weight:600">{e(s["definition"])}</p>'
+    out += (f'<div style="background:{CARD};border-radius:28px;padding:38px 44px;display:flex;flex-direction:column;gap:12px">'
+            f'<span style="font-size:28px;font-weight:800;letter-spacing:0.08em;color:{GREEN}">{e(s.get("example_label", "ПРИМЕР"))}</span>'
+            f'<span style="font-size:40px;line-height:1.3;font-weight:500;color:{SUB}">{e(s["example"])}</span></div>')
+    return center(out, 36)
 
 
 def center(inner, gap):
