@@ -2,7 +2,7 @@
   "publish_time": "19:00",
   "timezone": "Asia/Tbilisi",
   "metricool_blog_id": "7548346",
-  "next_lesson_number": 60,
+  "next_lesson_number": 61,
   "schedule": [
     {
       "date": "2026-10-21",
@@ -369,7 +369,8 @@
       "kind": "lesson",
       "topic": "Категории расходов: какие завести и сколько их нужно на самом деле",
       "book_mention": false,
-      "status": "planned"
+      "status": "scheduled",
+      "lesson": 60
     }
   ],
   "backlog": [
