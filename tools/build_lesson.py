@@ -18,7 +18,7 @@ Slide types and their fields:
   questions  label, heading, cards: [..] (max 3), conclusion?
   truth      text                                  (red "Неприятная правда" slide)
   checklist  label?, items: [..] (max 5)           (label default "5 МИНУТ ПРЯМО СЕЙЧАС")
-  final      heading, save_text?, cta_title?, cta_sub?, book?   (book = one line about the book)
+  final      heading, share_text?, save_text?, cta_title?, cta_sub?, book?   (share_text = «Отправьте тому, кто…»; book = one line about the book)
   compare    label, heading?, left: {title, hint?, items: [..max 5]}, right: {same}, conclusion?   (two columns)
   term       label?, term, definition, example, example_label?          (term card: word, meaning, example)
   comic      title?, label?, panels: [{caption?, chars, bubbles}]  (1 panel; see tools/comic.py)
@@ -124,6 +124,9 @@ def body_checklist(s):
 
 def body_final(s):
     out = f'<h2 style="margin:0;font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-0.02em">{e(s["heading"])}</h2>'
+    if s.get("share_text"):
+        out += (f'<div style="display:flex;gap:28px;align-items:center"><svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0"><path d="M6 30 L58 6 L40 58 L30 36 Z M30 36 L58 6" fill="none" stroke="{GREEN}" stroke-width="6" stroke-linejoin="round"/></svg>'
+                f'<p style="margin:0;font-size:44px;line-height:1.3;font-weight:700;color:{INK}">{e(s["share_text"])}</p></div>')
     if s.get("save_text"):
         out += (f'<div style="display:flex;gap:28px;align-items:center"><svg width="56" height="72" viewBox="0 0 56 72" style="flex-shrink:0"><path d="M6 4h44v64L28 52 6 68z" fill="none" stroke="{GREEN}" stroke-width="6" stroke-linejoin="round"/></svg>'
                 f'<p style="margin:0;font-size:44px;line-height:1.3;font-weight:600;color:{SUB}">{e(s["save_text"])}</p></div>')
