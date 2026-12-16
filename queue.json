@@ -2,7 +2,7 @@
   "publish_time": "19:00",
   "timezone": "Asia/Tbilisi",
   "metricool_blog_id": "7548346",
-  "next_lesson_number": 70,
+  "next_lesson_number": 71,
   "schedule": [
     {
       "date": "2026-10-21",
@@ -450,7 +450,9 @@
       "kind": "lesson",
       "topic": "«Цены растут быстрее, чем моя зарплата» — инфляция и реальная доходность на примере",
       "book_mention": false,
-      "status": "planned"
+      "status": "scheduled",
+      "lesson": 70,
+      "reel": "scheduled"
     }
   ],
   "backlog": [
