@@ -2,7 +2,7 @@
   "publish_time": "19:00",
   "timezone": "Asia/Tbilisi",
   "metricool_blog_id": "7548346",
-  "next_lesson_number": 71,
+  "next_lesson_number": 72,
   "schedule": [
     {
       "date": "2026-10-21",
@@ -459,7 +459,9 @@
       "kind": "lesson",
       "topic": "«Плачу кредит год, а долг почти не уменьшился» — тело долга, проценты и переплата",
       "book_mention": true,
-      "status": "planned"
+      "status": "scheduled",
+      "lesson": 71,
+      "reel": "scheduled"
     }
   ],
   "backlog": [
