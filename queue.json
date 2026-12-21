@@ -2,7 +2,7 @@
  "publish_time": "19:00",
  "timezone": "Asia/Tbilisi",
  "metricool_blog_id": "7548346",
- "next_lesson_number": 75,
+ "next_lesson_number": 76,
  "schedule": [
   {
    "date": "2026-10-21",
@@ -495,7 +495,9 @@
    "kind": "lesson",
    "topic": "«Мне отказали в кредите — почему?» — кредитная история: что это и что на неё влияет",
    "book_mention": true,
-   "status": "planned"
+   "status": "scheduled",
+   "lesson": 75,
+   "reel": "scheduled"
   }
  ],
  "backlog": [
