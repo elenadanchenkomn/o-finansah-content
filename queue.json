@@ -2,7 +2,7 @@
   "publish_time": "19:00",
   "timezone": "Asia/Tbilisi",
   "metricool_blog_id": "7548346",
-  "next_lesson_number": 84,
+  "next_lesson_number": 85,
   "schedule": [
     {
       "date": "2026-10-21",
@@ -576,7 +576,9 @@
       "kind": "lesson",
       "topic": "«Купил ради кэшбэка то, что не планировал» — когда бонусы выгодны, а когда заставляют тратить",
       "book_mention": false,
-      "status": "planned"
+      "status": "scheduled",
+      "lesson": 84,
+      "reel": "scheduled"
     }
   ],
   "backlog": [
